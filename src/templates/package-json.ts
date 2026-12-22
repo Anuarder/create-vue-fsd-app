@@ -1,0 +1,65 @@
+export function generatePackageJson(projectName: string): string {
+  return `${JSON.stringify(
+    {
+      name: `${projectName}-frontend`,
+      private: true,
+      version: '0.0.0',
+      type: 'module',
+      scripts: {
+        dev: 'vite',
+        build: 'vue-tsc -b && vite build',
+        lint: 'eslint .',
+        'lint:fix': 'eslint . --fix',
+        format: 'prettier --write .',
+        preview: 'vite preview',
+        test: 'vitest',
+        'test:ui': 'vitest --ui',
+        'test:coverage': 'vitest run --coverage',
+      },
+      dependencies: {
+        '@lucide/vue': '1.95.0',
+        '@tanstack/vue-query': '5.108.9',
+        axios: '1.22.0',
+        'lodash-es': '4.18.1',
+        pinia: '4.1.1',
+        vue: '3.5.48',
+        'vue-router': '5.7.6',
+      },
+      devDependencies: {
+        '@eslint/js': '10.0.1',
+        '@tailwindcss/vite': '4.3.5',
+        '@trivago/prettier-plugin-sort-imports': '7.0.0',
+        '@types/lodash-es': '4.17.12',
+        '@types/node': '22.20.8',
+        '@vitejs/plugin-vue': '6.1.2',
+        '@vitest/coverage-v8': '5.1.2',
+        '@vitest/eslint-plugin': '1.6.28',
+        '@vitest/ui': '5.1.2',
+        '@vue/compiler-sfc': '3.5.48',
+        '@vue/test-utils': '2.6.0',
+        eslint: '10.17.0',
+        'eslint-config-prettier': '10.2.0',
+        'eslint-plugin-check-file': '3.3.2',
+        'eslint-plugin-vue': '10.14.0',
+        globals: '17.15.1',
+        jsdom: '31.3.0',
+        prettier: '3.10.3',
+        'prettier-plugin-tailwindcss': '0.8.1',
+        tailwindcss: '4.3.5',
+        // typescript-eslint does not support TypeScript 7 yet
+        typescript: '~6.0.3',
+        'typescript-eslint': '8.77.0',
+        vite: '8.4.5',
+        vitest: '5.1.2',
+        'vue-tsc': '3.4.4',
+      },
+      engines: {
+        node: '^22.22.2 || ^24.15.0 || >=26.0.0',
+        npm: '>=10.2.3',
+      },
+    },
+    null,
+    2
+  )}\n`;
+}
+
