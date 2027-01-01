@@ -39,6 +39,8 @@ export function generatePackageJson(projectName: string): string {
         '@vue/test-utils': '2.6.0',
         eslint: '10.17.0',
         'eslint-config-prettier': '10.2.0',
+        'eslint-import-resolver-typescript': '4.4.6',
+        'eslint-plugin-boundaries': '7.4.5',
         'eslint-plugin-check-file': '3.3.2',
         'eslint-plugin-vue': '10.14.0',
         globals: '17.15.1',
