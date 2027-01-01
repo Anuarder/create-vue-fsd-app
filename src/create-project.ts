@@ -15,12 +15,12 @@ import {
 } from './templates/git-hooks';
 import { generateGitignore } from './templates/gitignore';
 import { generateIndexHtml } from './templates/index-html';
+import { generateModularFsdSkill } from './templates/modular-fsd-skill';
 import { generateModulesReadme } from './templates/modules-readme';
 import { generateNpmrc } from './templates/npmrc';
 import { generatePackageJson } from './templates/package-json';
 import { generatePrettierConfig } from './templates/prettier-config';
 import { generateSharedConfig } from './templates/shared/config';
-import { generateSharedIndex } from './templates/shared/shared-index';
 import { generateStylesCss } from './templates/styles-css';
 import { generateTsConfig } from './templates/tsconfig';
 import { generateTsConfigApp } from './templates/tsconfig-app';
@@ -80,7 +80,6 @@ function getProjectFiles(projectName: string): ProjectFiles {
     'src/entities/.gitkeep': '',
     'src/modules/README.md': generateModulesReadme(),
 
-    'src/shared/index.ts': generateSharedIndex(),
     'src/shared/config/index.ts': sharedConfig.index,
     'src/shared/config/env.ts': sharedConfig.env,
     'src/shared/api/.gitkeep': '',
@@ -90,12 +89,9 @@ function getProjectFiles(projectName: string): ProjectFiles {
   };
 }
 
-function getCleanCodeSkillFiles(): ProjectFiles {
+function getSkillFiles(skillName: string, files: Record<string, string>): ProjectFiles {
   return Object.fromEntries(
-    Object.entries(generateCleanCodeSkill()).map(([path, content]) => [
-      `.claude/skills/clean-code/${path}`,
-      content,
-    ])
+    Object.entries(files).map(([path, content]) => [`.claude/skills/${skillName}/${path}`, content])
   );
 }
 
@@ -114,7 +110,8 @@ function getGitHookFiles(ticketPrefix?: string): ProjectFiles {
 export async function createProject(projectDir: string, config: ProjectConfig): Promise<void> {
   const files: ProjectFiles = {
     ...getProjectFiles(config.projectName),
-    ...getCleanCodeSkillFiles(),
+    ...getSkillFiles('clean-code', generateCleanCodeSkill()),
+    ...getSkillFiles('modular-fsd', generateModularFsdSkill()),
     ...(config.useGitHooks ? getGitHookFiles(config.ticketPrefix) : {}),
   };
 

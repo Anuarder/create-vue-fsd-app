@@ -116,21 +116,20 @@ import axios from 'axios';
 import { computed, ref } from 'vue';
 
 // 2. ~shared alias imports
-import { useApi } from '~shared/lib';
+import { apiClient } from '~shared/api';
 import { UiButton } from '~shared/ui';
 
 // 3. ~entities alias imports
-import { User } from '~entities/user';
+import { UserCard } from '~entities/user';
 
 // 4. ~modules alias imports
-import { AuthService } from '~modules/auth';
+import { SignInForm } from '~modules/auth';
 
-// 5. ~ alias imports (app-specific)
-import { config } from '~/config';
+// 5. ~app and ~ alias imports (only in src/app)
+import { router } from '~app/providers';
 
-import type { User } from '../types';
 // 6. Relative imports
-import { validateEmail } from './validators';
+import { validateEmail } from '../model/validate-email';
 \`\`\`
 
 ## Function Declarations
@@ -265,41 +264,16 @@ if (condition) doSomething();
 for (const item of items) process(item);
 \`\`\`
 
-## Architecture Pattern: Feature-Sliced Design (FSD)
+## Architecture: Modular FSD
 
-This project follows **Feature-Sliced Design**:
+Modular architecture combined with Feature-Sliced Design: \`src/modules/\` is split by business area, and every module has its own FSD layers and a public API.
 
-- Structure: \`entities/\`, \`modules/\`, \`shared/\`, \`ui/\`, \`api/\`, \`lib/\`
-- Each feature is self-contained
-- Dependencies flow downward: \`modules\` → \`entities\` → \`shared\`
+The rules live in the \`modular-fsd\` skill: \`.claude/skills/modular-fsd/SKILL.md\`. Use it whenever you add, move, split or import code in \`src/\`. If the skill and this file disagree, this file wins. The essentials:
 
-### Directory Structure
-
-\`\`\`
-${projectName}/
-├── src/
-│   ├── app/              # Application layer
-│   │   ├── index.html   # Entry HTML
-│   │   ├── index.ts     # Entry point
-│   │   ├── App.vue      # Root component
-│   │   ├── css/         # Global styles
-│   │   └── providers/   # App providers (routes, query, etc.)
-│   ├── entities/         # Business entities
-│   ├── modules/          # Feature modules
-│   │   └── <module>/
-│   │       ├── features/ # User features/scenarios
-│   │       ├── pages/    # Page components
-│   │       └── entities/ # Module-specific entities (optional)
-│   └── shared/           # Shared across app
-│       ├── ui/          # Reusable UI components
-│       ├── api/         # API clients
-│       ├── lib/         # Utilities
-│       └── config/      # Configuration
-├── public/              # Static assets
-├── git-hooks/           # Git hooks (optional)
-├── package.json
-└── vite.config.ts
-\`\`\`
+- Dependencies point down: \`app\` → \`modules\` → \`entities\` → \`shared\`, and inside a module \`pages\` → \`features\` → \`entities\`
+- Slices of one layer do not import each other
+- Code outside a module, entity or slice imports it only through its \`index.ts\`
+- Code starts next to its only user and moves down when a second one appears
 
 ## Component Best Practices
 
@@ -457,12 +431,12 @@ const { mutate, isPending } = useUpdateUser();
 - \`~app\` - App directory
 - \`~shared\` - Shared modules
 - \`~entities\` - Business entities
-- \`~modules\` - Feature modules
+- \`~modules\` - Modules by business area
 
 ## When Creating New Files
 
 1. Check existing patterns in similar features first
-2. Follow the Feature-Sliced Design structure
+2. Use the \`modular-fsd\` skill to decide where the file goes
 3. Apply correct naming conventions (PascalCase for Vue components, kebab-case for TS)
 4. Include proper TypeScript types
 5. Add JSDoc comments for complex functions
@@ -541,7 +515,7 @@ This project uses:
 
 - **Vue** + **TypeScript** + **Vite** + **TanStack Query** + **Pinia** + **Tailwind CSS** (no custom CSS!)
 - **Testing**: Vitest with Vue Test Utils
-- **Architecture**: Feature-Sliced Design
+- **Architecture**: Modular FSD (modules with Feature-Sliced Design inside)
 - **Routing**: Vue Router
 
 **Key Styling Rule**: Always use Tailwind CSS utility classes for styling. Never write custom CSS unless absolutely necessary.
