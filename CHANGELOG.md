@@ -9,8 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 First release: the Vue version of [create-react-fsd-app](https://github.com/Anuarder/create-react-fsd-app).
 
-- Feature-Sliced Design structure with `app`, `modules`, `entities` and `shared`
+- Modular Feature-Sliced Design: `app`, `modules`, `entities` and `shared`, with FSD layers inside every module
 - Vue 3.5, TypeScript 6.0, Vite 8, Tailwind CSS 4, TanStack Query 5, Pinia 4, Vue Router 5
 - Vitest 5 with Vue Test Utils, ESLint 10, Prettier 3
-- `CLAUDE.md` project rules and a `clean-code` skill for Claude Code
+- `CLAUDE.md` project rules, `modular-fsd` and `clean-code` skills for Claude Code
 - Optional git hooks for commit messages, linting and branch names
